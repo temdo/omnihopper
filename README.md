@@ -14,3 +14,11 @@
 Обновление: `npx impeccable update` в корне проекта.
 
 Начать: открыть папку проекта в Claude Code и выполнить `/impeccable init`.
+
+## Деплой (Cloudflare Workers)
+
+Сайт — Worker со статическими файлами (`wrangler.jsonc`): Astro собирает `dist/`, Worker отдаёт его и обрабатывает `POST /api/enquiry` (`worker/`).
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Переменные Worker'а для формы (Settings → Variables and Secrets): `RESEND_API_KEY` (secret), `ENQUIRY_TO`, `ENQUIRY_FROM`.
