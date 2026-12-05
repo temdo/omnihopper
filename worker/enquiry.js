@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: POST /api/enquiry
+// POST /api/enquiry handler, called from worker/index.js
 // Sends the inquiry by email through Resend (https://resend.com).
 // Required environment variables (set in the Cloudflare dashboard, never in code):
 //   RESEND_API_KEY  - API key of the Resend account
@@ -7,7 +7,7 @@
 
 const clean = (v, max = 4000) => String(v ?? '').trim().slice(0, max);
 
-export async function onRequestPost({ request, env }) {
+export async function handleEnquiry(request, env) {
   const form = await request.formData();
   if (clean(form.get('company_site'))) return new Response(null, { status: 204 }); // honeypot
 
