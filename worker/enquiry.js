@@ -29,5 +29,10 @@ export async function handleEnquiry(request, env) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: env.ENQUIRY_FROM, to: [env.ENQUIRY_TO], reply_to: email, subject: `OmniHopper inquiry: ${type}`, text }),
   });
-  return new Response(null, { status: res.ok ? 204 : 502 });
+  if (!res.ok) {
+    // Visible in Workers Logs (observability is on); never sent to the visitor.
+    console.error('Resend rejected the enquiry', res.status, await res.text());
+    return new Response(null, { status: 502 });
+  }
+  return new Response(null, { status: 204 });
 }
