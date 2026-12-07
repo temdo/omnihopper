@@ -12,5 +12,8 @@
   "observability": { "enabled": true },
   // Form variables (ENQUIRY_TO, ENQUIRY_FROM, RESEND_API_KEY) live in the Cloudflare dashboard,
   // not in this public repo. keep_vars stops `wrangler deploy` from wiping them.
-  "keep_vars": true
+  "keep_vars": true,
+  // Branch/PR previews (`wrangler preview`) need this block. Left empty on purpose:
+  // previews get no form variables, so a test submission never emails the client.
+  "previews": {}
 }
